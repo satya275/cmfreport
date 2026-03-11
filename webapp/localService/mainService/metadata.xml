@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="4.0" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+    <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Capabilities.V1.xml">
+        <edmx:Include Alias="Capabilities" Namespace="Org.OData.Capabilities.V1"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/Common.xml">
+        <edmx:Include Alias="Common" Namespace="com.sap.vocabularies.Common.v1"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Core.V1.xml">
+        <edmx:Include Alias="Core" Namespace="Org.OData.Core.V1"/>
+    </edmx:Reference>
+    <edmx:DataServices>
+        <Schema Namespace="AIEngineService" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+            <EntityContainer Name="EntityContainer">
+                <EntitySet Name="Conversation" EntityType="AIEngineService.Conversation">
+                    <NavigationPropertyBinding Path="to_messages" Target="Message"/>
+                </EntitySet>
+                <EntitySet Name="Message" EntityType="AIEngineService.Message">
+                    <NavigationPropertyBinding Path="cID" Target="Conversation"/>
+                </EntitySet>
+                <EntitySet Name="MessageFeedBk" EntityType="AIEngineService.MessageFeedBk"/>
+                <EntitySet Name="CMF" EntityType="AIEngineService.CMF"/>
+                <ActionImport Name="createConversation" Action="AIEngineService.createConversation"/>
+                <ActionImport Name="getConversationHistory" Action="AIEngineService.getConversationHistory"/>
+                <ActionImport Name="deleteChatDataForConversation" Action="AIEngineService.deleteChatDataForConversation"/>
+                <ActionImport Name="deleteAllChatData" Action="AIEngineService.deleteAllChatData"/>
+                <ActionImport Name="storeFeedback" Action="AIEngineService.storeFeedback"/>
+                <ActionImport Name="logUsage" Action="AIEngineService.logUsage"/>
+                <ActionImport Name="getChatRagResponse" Action="AIEngineService.getChatRagResponse"/>
+                <FunctionImport Name="deleteChatData" Function="AIEngineService.deleteChatData"/>
+                <ActionImport Name="classifyUserQuery" Action="AIEngineService.classifyUserQuery"/>
+                <ActionImport Name="ragWithSdk" Action="AIEngineService.ragWithSdk"/>
+            </EntityContainer>
+            <EntityType Name="Conversation">
+                <Key>
+                    <PropertyRef Name="cID"/>
+                </Key>
+                <Property Name="cID" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="userID" Type="Edm.String"/>
+                <Property Name="creation_time" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="last_update_time" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="title" Type="Edm.String"/>
+                <NavigationProperty Name="to_messages" Type="Collection(AIEngineService.Message)" Partner="cID">
+                    <OnDelete Action="Cascade"/>
+                </NavigationProperty>
+            </EntityType>
+            <EntityType Name="Message">
+                <Key>
+                    <PropertyRef Name="cID_cID"/>
+                    <PropertyRef Name="mID"/>
+                </Key>
+                <NavigationProperty Name="cID" Type="AIEngineService.Conversation" Partner="to_messages">
+                    <ReferentialConstraint Property="cID_cID" ReferencedProperty="cID"/>
+                </NavigationProperty>
+                <Property Name="cID_cID" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="mID" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="role" Type="Edm.String"/>
+                <Property Name="content" Type="Edm.String"/>
+                <Property Name="creation_time" Type="Edm.DateTimeOffset" Precision="7"/>
+            </EntityType>
+            <EntityType Name="MessageFeedBk">
+                <Key>
+                    <PropertyRef Name="fID"/>
+                    <PropertyRef Name="mID"/>
+                </Key>
+                <Property Name="fID" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="mID" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="consent_flag" Type="Edm.String" MaxLength="1"/>
+                <Property Name="feedback_score" Type="Edm.String" MaxLength="2"/>
+                <Property Name="feedback" Type="Edm.String"/>
+                <Property Name="created_at" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="created_by" Type="Edm.String"/>
+            </EntityType>
+            <EntityType Name="CMF">
+                <Key>
+                    <PropertyRef Name="mID"/>
+                    <PropertyRef Name="fID"/>
+                </Key>
+                <Property Name="mID" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="fID" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="role" Type="Edm.String"/>
+                <Property Name="content" Type="Edm.String"/>
+                <Property Name="QUERY_AT" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="consent_flag" Type="Edm.String" MaxLength="1"/>
+                <Property Name="feedback_score" Type="Edm.String" MaxLength="2"/>
+                <Property Name="feedback" Type="Edm.String"/>
+                <Property Name="FEEDBACK_AT" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="FEEDBACK_BY" Type="Edm.String"/>
+            </EntityType>
+            <ComplexType Name="RagResponse">
+                <Property Name="role" Type="Edm.String"/>
+                <Property Name="content" Type="Edm.String"/>
+                <Property Name="messageTime" Type="Edm.String"/>
+                <Property Name="messageId" Type="Edm.String"/>
+                <Property Name="additionalContents" Type="Edm.String"/>
+            </ComplexType>
+            <ComplexType Name="return_AIEngineService_createConversation">
+                <Property Name="cID" Type="Edm.String"/>
+                <Property Name="title" Type="Edm.String"/>
+            </ComplexType>
+            <ComplexType Name="return_AIEngineService_getConversationHistory">
+                <Property Name="historyJson" Type="Edm.String"/>
+            </ComplexType>
+            <ComplexType Name="return_AIEngineService_deleteChatDataForConversation">
+                <Property Name="deletedMessages" Type="Edm.Int32"/>
+                <Property Name="deletedConversations" Type="Edm.Int32"/>
+            </ComplexType>
+            <ComplexType Name="return_AIEngineService_deleteAllChatData">
+                <Property Name="deletedMessages" Type="Edm.Int32"/>
+                <Property Name="deletedConversations" Type="Edm.Int32"/>
+            </ComplexType>
+            <ComplexType Name="return_AIEngineService_classifyUserQuery">
+                <Property Name="category" Type="Edm.String"/>
+                <Property Name="determinationJson" Type="Edm.String"/>
+            </ComplexType>
+            <ComplexType Name="return_AIEngineService_ragWithSdk">
+                <Property Name="completion" Type="Edm.String"/>
+                <Property Name="additionalContents" Type="Edm.String"/>
+            </ComplexType>
+            <ComplexType Name="ap_AIEngineService_ragWithSdk_context">
+                <Property Name="role" Type="Edm.String"/>
+                <Property Name="content" Type="Edm.String"/>
+            </ComplexType>
+            <Action Name="createConversation" IsBound="false">
+                <Parameter Name="title" Type="Edm.String"/>
+                <ReturnType Type="AIEngineService.return_AIEngineService_createConversation"/>
+            </Action>
+            <Action Name="getConversationHistory" IsBound="false">
+                <Parameter Name="conversationId" Type="Edm.String"/>
+                <ReturnType Type="AIEngineService.return_AIEngineService_getConversationHistory"/>
+            </Action>
+            <Action Name="deleteChatDataForConversation" IsBound="false">
+                <Parameter Name="conversationId" Type="Edm.String"/>
+                <ReturnType Type="AIEngineService.return_AIEngineService_deleteChatDataForConversation"/>
+            </Action>
+            <Action Name="deleteAllChatData" IsBound="false">
+                <ReturnType Type="AIEngineService.return_AIEngineService_deleteAllChatData"/>
+            </Action>
+            <Action Name="storeFeedback" IsBound="false">
+                <Parameter Name="mID" Type="Edm.String"/>
+                <Parameter Name="consent_flag" Type="Edm.String"/>
+                <Parameter Name="feedback_score" Type="Edm.String"/>
+                <Parameter Name="feedback" Type="Edm.String"/>
+                <ReturnType Type="Edm.String"/>
+            </Action>
+            <Action Name="logUsage" IsBound="false">
+                <Parameter Name="sourceService" Type="Edm.String"/>
+                <Parameter Name="category" Type="Edm.String"/>
+                <Parameter Name="isDeterministic" Type="Edm.Boolean"/>
+                <Parameter Name="durationMs" Type="Edm.Int32"/>
+                <Parameter Name="conversationId" Type="Edm.String"/>
+                <Parameter Name="messageId" Type="Edm.String"/>
+                <Parameter Name="userId" Type="Edm.String"/>
+                <Parameter Name="tenantId" Type="Edm.String"/>
+                <ReturnType Type="Edm.String"/>
+            </Action>
+            <Action Name="getChatRagResponse" IsBound="false">
+                <Parameter Name="conversationId" Type="Edm.String"/>
+                <Parameter Name="messageId" Type="Edm.String"/>
+                <Parameter Name="message_time" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Parameter Name="user_id" Type="Edm.String"/>
+                <Parameter Name="user_query" Type="Edm.String"/>
+                <ReturnType Type="AIEngineService.RagResponse"/>
+            </Action>
+            <Function Name="deleteChatData" IsBound="false" IsComposable="false">
+                <ReturnType Type="Edm.String"/>
+            </Function>
+            <Action Name="classifyUserQuery" IsBound="false">
+                <Parameter Name="user_query" Type="Edm.String"/>
+                <Parameter Name="systemPrompt" Type="Edm.String"/>
+                <ReturnType Type="AIEngineService.return_AIEngineService_classifyUserQuery"/>
+            </Action>
+            <Action Name="ragWithSdk" IsBound="false">
+                <Parameter Name="conversationId" Type="Edm.String"/>
+                <Parameter Name="messageId" Type="Edm.String"/>
+                <Parameter Name="message_time" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Parameter Name="user_id" Type="Edm.String"/>
+                <Parameter Name="userQuery" Type="Edm.String"/>
+                <Parameter Name="appId" Type="Edm.String"/>
+                <Parameter Name="tableName" Type="Edm.String"/>
+                <Parameter Name="embeddingColumn" Type="Edm.String"/>
+                <Parameter Name="contentColumn" Type="Edm.String"/>
+                <Parameter Name="prompt" Type="Edm.String"/>
+                <Parameter Name="context" Type="Collection(AIEngineService.ap_AIEngineService_ragWithSdk_context)" Nullable="false"/>
+                <Parameter Name="topK" Type="Edm.Int32"/>
+                <ReturnType Type="AIEngineService.return_AIEngineService_ragWithSdk"/>
+            </Action>
+            <Annotations Target="AIEngineService.Conversation/cID">
+                <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+            </Annotations>
+            <Annotations Target="AIEngineService.Message/mID">
+                <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+            </Annotations>
+            <Annotations Target="AIEngineService.MessageFeedBk/fID">
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+            </Annotations>
+            <Annotations Target="AIEngineService.MessageFeedBk/mID">
+                <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+            </Annotations>
+            <Annotations Target="AIEngineService.MessageFeedBk/created_at">
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+            </Annotations>
+            <Annotations Target="AIEngineService.EntityContainer/CMF">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="AIEngineService.CMF/mID">
+                <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+            </Annotations>
+            <Annotations Target="AIEngineService.CMF/fID">
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+            </Annotations>
+            <Annotations Target="AIEngineService.CMF/FEEDBACK_AT">
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+            </Annotations>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>
