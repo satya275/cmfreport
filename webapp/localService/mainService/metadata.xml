@@ -79,6 +79,8 @@
                 <Property Name="mID" Type="Edm.Guid" Nullable="false"/>
                 <Property Name="fID" Type="Edm.Guid" Nullable="false"/>
                 <Property Name="PROJECT" Type="Edm.String" MaxLength="200"/>
+                <Property Name="QUERY_BY" Type="Edm.String"/>
+                <Property Name="CONVERSATION_TITLE" Type="Edm.String"/>
                 <Property Name="role" Type="Edm.String"/>
                 <Property Name="content" Type="Edm.String"/>
                 <Property Name="QUERY_AT" Type="Edm.DateTimeOffset" Precision="7"/>

@@ -17,6 +17,14 @@
                                     <PropertyValue Property="Value" Path="PROJECT"/>
                                 </Record>
                                 <Record Type="UI.DataField">
+                                    <PropertyValue Property="Label" String="Asked By"/>
+                                    <PropertyValue Property="Value" Path="QUERY_BY"/>
+                                </Record>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Label" String="Conversation"/>
+                                    <PropertyValue Property="Value" Path="CONVERSATION_TITLE"/>
+                                </Record>
+                                <Record Type="UI.DataField">
                                     <PropertyValue Property="Label" String="role"/>
                                     <PropertyValue Property="Value" Path="role"/>
                                 </Record>
@@ -68,6 +76,10 @@
                             <PropertyValue Property="Value" Path="PROJECT"/>
                         </Record>
                         <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Asked By"/>
+                            <PropertyValue Property="Value" Path="QUERY_BY"/>
+                        </Record>
+                        <Record Type="UI.DataField">
                             <PropertyValue Property="Label" String="role"/>
                             <PropertyValue Property="Value" Path="role"/>
                         </Record>
@@ -92,6 +104,7 @@
                 <Annotation Term="UI.SelectionFields">
                     <Collection>
                         <PropertyPath>PROJECT</PropertyPath>
+                        <PropertyPath>QUERY_BY</PropertyPath>
                         <PropertyPath>role</PropertyPath>
                         <PropertyPath>QUERY_AT</PropertyPath>
                     </Collection>
