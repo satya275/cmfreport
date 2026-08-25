@@ -13,6 +13,10 @@
                         <PropertyValue Property="Data">
                             <Collection>
                                 <Record Type="UI.DataField">
+                                    <PropertyValue Property="Label" String="App"/>
+                                    <PropertyValue Property="Value" Path="PROJECT"/>
+                                </Record>
+                                <Record Type="UI.DataField">
                                     <PropertyValue Property="Label" String="role"/>
                                     <PropertyValue Property="Value" Path="role"/>
                                 </Record>
@@ -60,6 +64,10 @@
                 <Annotation Term="UI.LineItem">
                     <Collection>
                         <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="App"/>
+                            <PropertyValue Property="Value" Path="PROJECT"/>
+                        </Record>
+                        <Record Type="UI.DataField">
                             <PropertyValue Property="Label" String="role"/>
                             <PropertyValue Property="Value" Path="role"/>
                         </Record>
@@ -79,6 +87,13 @@
                             <PropertyValue Property="Label" String="feedback_score"/>
                             <PropertyValue Property="Value" Path="feedback_score"/>
                         </Record>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="UI.SelectionFields">
+                    <Collection>
+                        <PropertyPath>PROJECT</PropertyPath>
+                        <PropertyPath>role</PropertyPath>
+                        <PropertyPath>QUERY_AT</PropertyPath>
                     </Collection>
                 </Annotation>
             </Annotations>
